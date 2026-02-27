@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Results | Skill.AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 min-h-screen">
+    
+    <div id="loadingScreen" class="flex flex-col items-center justify-center min-h-screen text-center px-6">
+        <div class="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+        <h2 class="text-2xl font-bold text-slate-800">Analyzing Resume...</h2>
+        <p class="text-slate-500 mb-6 italic">Comparing with <span id="loadingRole" class="text-blue-600 font-bold">your role</span>.</p>
+        
+        <div class="w-64 bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-blue-600 h-full w-0 transition-all duration-500"></div>
+        </div>
+        <p id="statusText" class="text-[10px] font-bold text-slate-400 mt-2 uppercase tracking-widest">Initializing Engine...</p>
+    </div>
+
+    <main id="mainDashboard" class="hidden p-6 md:p-10 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+            <div>
+                <h1 class="text-4xl font-black text-slate-900">Analysis Complete</h1>
+                <p class="text-blue-600 font-bold text-xl uppercase tracking-widest" id="displayRole"></p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700 transition">📥 Save Report</button>
+                <button onclick="window.location.href='upload.html'" class="bg-white border border-slate-200 px-6 py-2 rounded-xl text-slate-600 font-bold hover:bg-slate-50 transition">New Analysis</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100 flex flex-col items-center justify-center text-center">
+                <h3 class="font-bold text-slate-400 mb-8 uppercase text-xs tracking-widest">Readiness Score</h3>
+                <div id="scoreDisplay" class="text-8xl font-black text-blue-600 mb-4 tracking-tighter">0%</div>
+                <p id="scoreFeedback" class="text-slate-500 max-w-xs"></p>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100">
+                <h3 class="font-bold text-slate-400 mb-4 uppercase text-xs tracking-widest text-center">Skill Match Map</h3>
+                <canvas id="skillChart"></canvas>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-emerald-50 p-8 rounded-3xl border border-emerald-100">
+                <h3 class="text-emerald-800 font-bold mb-4 flex items-center gap-2">✅ Skills We Found</h3>
+                <div id="detectedSkills" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="bg-rose-50 p-8 rounded-3xl border border-rose-100">
+                <h3 class="text-rose-800 font-bold mb-4 flex items-center gap-2">🚩 Missing Skill Gaps</h3>
+                <div id="missingSkills" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

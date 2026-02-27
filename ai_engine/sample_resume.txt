@@ -1,0 +1,13 @@
+Name: Usha
+Role: Software Developer
+
+Skills:
+Python
+Machine Learning
+SQL
+HTML
+CSS
+JavaScript
+
+Education:
+B.Tech Computer Science

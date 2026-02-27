@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill.AI | Close Your Skill Gaps</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bg-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-pattern font-sans text-slate-900 min-h-screen">
+    <nav class="flex items-center justify-between px-10 py-6 max-w-7xl mx-auto bg-white/80 backdrop-blur-md sticky top-0 z-50 rounded-b-2xl shadow-sm">
+        <div class="text-2xl font-black text-slate-900 cursor-pointer" onclick="window.location.href='index.html'">
+            SKILL<span class="text-blue-600">.AI</span>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <button onclick="alert('Demo Mode: Use Register to see the full flow!')" class="text-slate-600 font-bold hover:text-blue-600 transition text-sm">Sign In</button>
+            <button onclick="window.location.href='register.html'" class="bg-slate-900 text-white px-6 py-2.5 rounded-full font-bold hover:bg-blue-600 transition shadow-lg text-sm">Register</button>
+        </div>
+    </nav>
+
+    <header class="py-16 px-6 text-center max-w-6xl mx-auto flex flex-col items-center">
+        <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-6">AI-Powered Career Growth</span>
+        
+        <h1 class="text-6xl md:text-7xl font-black tracking-tighter mb-8 text-slate-900">
+            Stop guessing. <br><span class="text-blue-600">Start growing.</span>
+        </h1>
+        
+        <div class="w-full max-w-4xl h-64 md:h-96 rounded-3xl overflow-hidden mb-10 shadow-2xl border-8 border-white">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1600" 
+                 alt="AI Visualization" class="w-full h-full object-cover">
+        </div>
+
+        <p class="text-xl text-slate-600 mb-10 leading-relaxed max-w-2xl">
+            Our AI analyzes the job giver's requirements against your resume to create a personalized career roadmap and bridge your technical gaps.
+        </p>
+        
+        <div class="pb-20">
+            <button onclick="window.location.href='upload.html'" class="bg-blue-600 text-white px-12 py-6 rounded-2xl font-black text-xl hover:shadow-2xl transition-all hover:-translate-y-1 shadow-xl shadow-blue-100">
+                Start Free Analysis →
+            </button>
+        </div>
+    </header>
+</body>
+</html>
